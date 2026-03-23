@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+
+  body {
+    @apply bg-gray-950 text-gray-100 font-sans;
+    user-select: none;
+  }
+}
+
+@layer components {
+  .card {
+    @apply relative rounded-lg border-2 flex items-center justify-center cursor-pointer transition-all duration-200;
+    width: 64px;
+    height: 88px;
+  }
+
+  .card-face-down {
+    @apply bg-gradient-to-br from-indigo-900 to-indigo-700 border-indigo-500;
+    background-image: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 4px,
+      rgba(99, 102, 241, 0.2) 4px,
+      rgba(99, 102, 241, 0.2) 8px
+    );
+  }
+
+  .card-empty {
+    @apply bg-gray-900 border-gray-700 border-dashed;
+  }
+
+  .card-perimeter-available {
+    @apply border-yellow-500 bg-yellow-950 hover:bg-yellow-900 hover:border-yellow-400;
+  }
+
+  .card-perimeter-locked {
+    @apply bg-red-950 border-red-800 cursor-not-allowed opacity-60;
+  }
+
+  .card-selected {
+    @apply border-yellow-300 ring-2 ring-yellow-300 ring-offset-1 ring-offset-gray-950;
+    transform: translateY(-4px);
+  }
+
+  .card-highlighted {
+    @apply border-green-400 bg-green-950;
+  }
+
+  .card-cursed {
+    @apply opacity-70;
+    filter: sepia(0.5) hue-rotate(270deg);
+  }
+
+  .hp-bar {
+    @apply h-4 rounded-full transition-all duration-500;
+  }
+
+  .btn {
+    @apply px-4 py-2 rounded-lg font-semibold transition-all duration-200 cursor-pointer;
+  }
+
+  .btn-primary {
+    @apply bg-yellow-500 hover:bg-yellow-400 text-gray-950;
+  }
+
+  .btn-secondary {
+    @apply bg-gray-700 hover:bg-gray-600 text-gray-100;
+  }
+
+  .btn-danger {
+    @apply bg-red-700 hover:bg-red-600 text-gray-100;
+  }
+
+  .panel {
+    @apply bg-gray-900 border border-gray-700 rounded-xl p-4;
+  }
+}
+
+@layer utilities {
+  .suit-red {
+    @apply text-red-400;
+  }
+  .suit-black {
+    @apply text-gray-100;
+  }
+  .text-shadow-glow {
+    text-shadow: 0 0 8px currentColor;
+  }
+}
